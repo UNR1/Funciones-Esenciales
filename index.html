@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Interactivo de Excel para Principiantes</title>
+    <style>
+        /* --- Estilos Generales --- */
+        :root {
+            --color-primario: #1D6F42; /* Verde Excel */
+            --color-secundario: #107C41;
+            --color-fondo: #F4F4F4;
+            --color-tarjeta: #FFFFFF;
+            --color-texto: #333333;
+            --color-texto-claro: #FFFFFF;
+            --color-sombra: rgba(0, 0, 0, 0.1);
+            --color-advertencia-fondo: #FFFBEA;
+            --color-advertencia-borde: #FDBA74;
+            --color-error-fondo: #FEF2F2;
+            --color-error-borde: #F87171;
+            --color-pie-seccion: #ec701f; /* Color solicitado */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Contenedor Principal del Curso --- */
+        .course-container {
+            background-color: var(--color-tarjeta);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px var(--color-sombra);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            color: var(--color-texto-claro);
+            padding: 20px 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        main {
+            padding: 25px;
+        }
+
+        /* --- Estilos de los Pasos del Tutorial --- */
+        .step {
+            display: none; /* Ocultos por defecto */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .step.active {
+            display: block; /* Visible el paso actual */
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-fondo);
+            padding-bottom: 15px;
+        }
+
+        .step-header svg {
+            width: 50px;
+            height: 50px;
+            margin-right: 20px;
+            fill: var(--color-secundario);
+            flex-shrink: 0;
+        }
+
+        .step-header h2 {
+            margin: 0;
+            font-size: 1.6em;
+            color: var(--color-primario);
+        }
+
+        .step p, .step ul {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .step ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .step ul li {
+            background-color: var(--color-fondo);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .step code {
+            background-color: #EFEFEF;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--color-primario);
+            font-weight: bold;
+        }
+
+        /* --- Alertas y Advertencias --- */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid;
+        }
+
+        .alert.warning {
+            background-color: var(--color-advertencia-fondo);
+            border-color: var(--color-advertencia-borde);
+        }
+        
+        .alert.error {
+            background-color: var(--color-error-fondo);
+            border-color: var(--color-error-borde);
+        }
+        
+        .alert-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* --- Texto al pie de sección --- */
+        .section-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: var(--color-pie-seccion);
+        }
+
+        /* --- Navegación --- */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px;
+            background-color: var(--color-fondo);
+        }
+
+        .nav-button {
+            background-color: var(--color-primario);
+            color: var(--color-texto-claro);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: var(--color-secundario);
+            transform: translateY(-2px);
+        }
+
+        .nav-button:disabled {
+            background-color: #A5D6A7; /* Verde claro */
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* --- Tabla de Ejemplo --- */
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #DDD;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .excel-table th {
+            background-color: #E9E9E9;
+            font-weight: bold;
+        }
+        
+        .result-cell {
+            background-color: #D4EDDA;
+            font-weight: bold;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Media Queries para Móviles --- */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            header h1 {
+                font-size: 1.5em;
+            }
+            main {
+                padding: 20px;
+            }
+            .step-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .step-header svg {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            .step-header h2 {
+                font-size: 1.4em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="course-container">
+        <header>
+            <h1>Tu Aventura en Excel Comienza Aquí</h1>
+        </header>
+
+        <main>
+            <!-- Paso 0: Bienvenida -->
+            <div id="step-0" class="step active">
+                <div class="step-header">
+                     <svg xmlns="http://www.w.org/2000/svg" viewBox="0 0 24 24"><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8,8,0,0,1,12,20ZM12,6a1,1,0,0,0-1,1v5a1,1,0,0,0,2,0V7A1,1,0,0,0,12,6Zm0,10a1,1,0,1,0,1,1A1,1,0,0,0,12,16Z"/></svg>
+                    <h2>¡Hola, futuro genio de los números!</h2>
+                </div>
+                <p>¡Bienvenido a tu primer curso de Excel! Piensa en Excel como una hoja de papel cuadriculada mágica que puede hacer cálculos por ti. ¡Es súper fácil y divertido!</p>
+                <p>Vamos a aprender a usar unas fórmulas mágicas llamadas "funciones" que te ayudarán a sumar, encontrar el número más grande, el más pequeño y mucho más, ¡todo en un parpadeo!</p>
+                <div class="alert warning">
+                    <span class="alert-title">¡Un dato importante!</span>
+                    Todas las fórmulas mágicas en Excel siempre deben empezar con el signo de igual <code>=</code>. ¡No lo olvides!
+                </div>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+
+            <!-- Paso 1: SUMA -->
+            <div id="step-1" class="step">
+                <div class="step-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,11H13V5a1,1,0,0,0-2,0v6H5a1,1,0,0,0,0,2h6v6a1,1,0,0,0,2,0V13h6a1,1,0,0,0,0-2Z"/></svg>
+                    <h2>Función SUMA: ¡Juntando todo!</h2>
+                </div>
+                <p>Imagina que tienes una canasta con manzanas. La función <code>=SUMA()</code> es como contar todas las manzanas de la canasta al instante.</p>
+                <p>Simplemente le dices qué números quieres juntar, y ¡listo! te da el total.</p>
+                <table class="excel-table">
+                    <tr><th></th><th>A</th></tr>
+                    <tr><th>1</th><td>5</td></tr>
+                    <tr><th>2</th><td>10</td></tr>
+                    <tr><th>3</th><td>3</td></tr>
+                    <tr><th>4</th><td class="result-cell">=SUMA(A1:A3) → 18</td></tr>
+                </table>
+                 <div class="alert error">
+                    <span class="alert-title">¡Cuidado!</span>
+                    Si intentas sumar un texto, la función SUMA lo ignorará. ¡Solo le gustan los números!
+                </div>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+
+            <!-- Paso 2: PROMEDIO -->
+            <div id="step-2" class="step">
+                <div class="step-header">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22,21H2V3H4V19H22ZM6,17V12a1,1,0,0,1,2,0v5a1,1,0,0,1-2,0Zm4-3v3a1,1,0,0,1-2,0V14a1,1,0,0,1,2,0Zm4,2V10a1,1,0,0,1,2,0v6a1,1,0,0,1-2,0Zm4-2V7a1,1,0,0,1,2,0v7a1,1,0,0,1-2,0Z"/></svg>
+                    <h2>Función PROMEDIO: ¡Repartiendo por igual!</h2>
+                </div>
+                <p>Si tú y tus amigos tienen diferentes cantidades de caramelos, la función <code>=PROMEDIO()</code> calcula cuántos tendría cada uno si los repartieran en partes iguales.</p>
+                <p>Es el "punto medio" de todos tus números.</p>
+                <table class="excel-table">
+                    <tr><th></th><th>A</th></tr>
+                    <tr><th>1</th><td>10</td></tr>
+                    <tr><th>2</th><td>20</td></tr>
+                    <tr><th>3</th><td>30</td></tr>
+                    <tr><th>4</th><td class="result-cell">=PROMEDIO(A1:A3) → 20</td></tr>
+                </table>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+            
+            <!-- Paso 3: MAX y MIN -->
+            <div id="step-3" class="step">
+                <div class="step-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 9h-2.59l3.3 3.3a1 1 0 0 1-1.42 1.42L12 8.41l-5.3 5.31a1 1 0 0 1-1.42-1.42L8.59 9H6a1 1 0 0 1 0-2h12a1 1 0 0 1 0 2zm-6 5.59l5.3-5.3a1 1 0 0 1 1.42 1.42L12 17.59l-5.29-5.29a1 1 0 0 1 1.42-1.42L12 14.59z"/></svg>
+                    <h2>MAX y MIN: ¡El más grande y el más pequeño!</h2>
+                </div>
+                <p>¡Estas dos funciones son como superhéroes que buscan extremos!</p>
+                <ul>
+                    <li><code>=MAX()</code>: Encuentra el número <strong>más alto</strong> de una lista. ¡Como encontrar la montaña más alta!</li>
+                    <li><code>=MIN()</code>: Encuentra el número <strong>más bajo</strong>. ¡Como encontrar la hormiga más pequeña!</li>
+                </ul>
+                <table class="excel-table">
+                    <tr><th></th><th>A</th></tr>
+                    <tr><th>1</th><td>8</td></tr>
+                    <tr><th>2</th><td>15</td></tr>
+                    <tr><th>3</th><td>2</td></tr>
+                    <tr><th>4</th><td class="result-cell">=MAX(A1:A3) → 15</td></tr>
+                    <tr><th>5</th><td class="result-cell">=MIN(A1:A3) → 2</td></tr>
+                </table>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+            
+            <!-- Paso 4: CONTAR -->
+            <div id="step-4" class="step">
+                <div class="step-header">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3,13H5.76a1,1,0,0,0,1-.75l1-2.88a1,1,0,0,1,1.9,0l1,2.88A1,1,0,0,0,11.5,13H13a1,1,0,0,0,0-2H11.76a1,1,0,0,0-1,.75L9.8,9.12a1,1,0,0,1,1.9,0L12.6,12H15V11a1,1,0,0,1,2,0v1h2a1,1,0,0,1,0,2H17v1a1,1,0,0,1-2,0V13H13.4l-.9-2.68-1-2.88a3,3,0,0,0-5.7,0L5.05,10.25a1,1,0,0,0-1-0.75H2a1,1,0,0,0,0,2H3Z"/></svg>
+                    <h2>Función CONTAR: ¿Cuántos hay?</h2>
+                </div>
+                <p>Esta función no suma los números, ¡sino que los cuenta! Es como preguntar: "¿Cuántas casillas con números hay aquí?".</p>
+                <p>La función <code>=CONTAR()</code> es muy útil para saber cuántos datos tienes, ignorando el texto o las casillas vacías.</p>
+                <table class="excel-table">
+                    <tr><th></th><th>A</th></tr>
+                    <tr><th>1</th><td>100</td></tr>
+                    <tr><th>2</th><td>Hola</td></tr>
+                    <tr><th>3</th><td>25</td></tr>
+                    <tr><th>4</th><td></td></tr>
+                    <tr><th>5</th><td class="result-cell">=CONTAR(A1:A4) → 2</td></tr>
+                </table>
+                <div class="alert warning">
+                    <span class="alert-title">¡Recuerda!</span>
+                    CONTAR solo cuenta celdas con números. "Hola" y la celda vacía no se cuentan.
+                </div>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+            
+            <!-- Paso 5: MODA -->
+            <div id="step-5" class="step">
+                <div class="step-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21l-1.64-7.03L22,9.24l-7.19-0.61L12,2L9.19,8.63L2,9.24l5.46,4.73L5.82,21L12,17.27Z"/></svg>
+                    <h2>Función MODA: ¡El más popular!</h2>
+                </div>
+                <p>La función <code>=MODA.UNO()</code> es como el detective de la popularidad. Busca en tu lista de números y te dice cuál es el que <strong>más veces se repite</strong>.</p>
+                <p>Si varios números se repiten la misma cantidad de veces, te mostrará el primero que encuentre.</p>
+                <table class="excel-table">
+                    <tr><th></th><th>A</th></tr>
+                    <tr><th>1</th><td>7</td></tr>
+                    <tr><th>2</th><td>8</td></tr>
+                    <tr><th>3</th><td>9</td></tr>
+                    <tr><th>4</th><td>8</td></tr>
+                    <tr><th>5</th><td class="result-cell">=MODA.UNO(A1:A4) → 8</td></tr>
+                </table>
+                 <div class="alert error">
+                    <span class="alert-title">¿Y si no se repite ninguno?</span>
+                    Si todos los números son diferentes, Excel te mostrará un error <code>#N/A</code>. ¡Significa que no hay un "más popular"!
+                </div>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+            
+            <!-- Paso 6: Resumen Final -->
+            <div id="step-6" class="step">
+                <div class="step-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16,2H8A3,3,0,0,0,5,5V19a3,3,0,0,0,3,3H16a3,3,0,0,0,3-3V5A3,3,0,0,0,16,2Zm1,17a1,1,0,0,1-1,1H8a1,1,0,0,1-1-1V5A1,1,0,0,1,8,4H16a1,1,0,0,1,1,1ZM12,6a1,1,0,0,0-1,1v8a1,1,0,0,0,2,0V7A1,1,0,0,0,12,6Zm-3,4a1,1,0,0,0-1,1v3a1,1,0,0,0,2,0V11A1,1,0,0,0,9,10Zm6,2a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V13A1,1,0,0,0,15,12Z"/></svg>
+                    <h2>¡Felicidades! ¡Lo lograste!</h2>
+                </div>
+                <p>¡Ya conoces las herramientas más poderosas para empezar en Excel! Aquí tienes un resumen de tus nuevos súper poderes:</p>
+                <ul>
+                    <li><code>=SUMA()</code>: <strong>Junta</strong> todos los números.</li>
+                    <li><code>=PROMEDIO()</code>: Calcula el <strong>punto medio</strong>.</li>
+                    <li><code>=MAX()</code>: Encuentra al <strong>más grande</strong>.</li>
+                    <li><code>=MIN()</code>: Encuentra al <strong>más pequeño</strong>.</li>
+                    <li><code>=CONTAR()</code>: Te dice <strong>cuántos números</strong> hay.</li>
+                    <li><code>=MODA.UNO()</code>: Busca el número <strong>más repetido</strong>.</li>
+                </ul>
+                <p>Sigue practicando y verás que pronto te convertirás en un experto manejando los números. ¡El viaje apenas comienza!</p>
+                <p class="section-footer">UNR1 / raul@raulmontoya.com</p>
+            </div>
+        </main>
+        
+        <div class="navigation">
+            <button id="prevBtn" class="nav-button">Anterior</button>
+            <button id="nextBtn" class="nav-button">Siguiente</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentStep = 0;
+            const steps = document.querySelectorAll('.step');
+            const totalSteps = steps.length;
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            function showStep(stepIndex) {
+                // Ocultar todos los pasos
+                steps.forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Mostrar el paso actual
+                steps[stepIndex].classList.add('active');
+                
+                // Actualizar estado de los botones
+                prevBtn.disabled = stepIndex === 0;
+                nextBtn.disabled = stepIndex === totalSteps - 1;
+
+                // Cambiar texto del último botón
+                if (stepIndex === totalSteps - 1) {
+                    nextBtn.textContent = 'Finalizar';
+                } else {
+                    nextBtn.textContent = 'Siguiente';
+                }
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < totalSteps - 1) {
+                    currentStep++;
+                    showStep(currentStep);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    showStep(currentStep);
+                }
+            });
+
+            // Mostrar el primer paso al cargar la página
+            showStep(currentStep);
+        });
+    </script>
+</body>
+</html>
